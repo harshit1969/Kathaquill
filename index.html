@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F7F6F2">
+  <meta name="theme-color" content="#222332">
   <meta name="description" content="Kathaquill is a private home for the books you read, the pages you keep, and the shelves you make.">
   <title>Kathaquill — your reading life, kept well</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
@@ -16,9 +16,10 @@
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
       <a class="brand" href="#home" data-nav="home" aria-label="Kathaquill home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><i></i></span>
+        <img class="brand-mark" src="./mark.svg" alt="">
         <span class="brand-word" id="brand-word">Kathaquill</span>
       </a>
+      <div class="nav-caption">YOUR READING ROOM</div>
       <nav class="primary-nav">
         <button class="nav-item active" data-nav="home"><span>Home</span></button>
         <button class="nav-item" data-nav="discover"><span>Discover</span></button>
@@ -26,20 +27,19 @@
         <button class="nav-item" data-nav="journal"><span>Journal</span></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="sidebar-note"><span class="sidebar-note-label">YOUR READING, KEPT</span><p>A little space for books and the things they leave with you.</p></div>
         <button class="nav-item settings-link" data-nav="profile"><span>Settings</span></button>
-        <div class="sidebar-foot"><span class="privacy-dot"></span>Private on this device</div>
+        <div class="sidebar-foot"><span class="privacy-dot"></span><span>Private on this device</span></div>
       </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark small-mark" aria-hidden="true"><span></span><span></span><i></i></span><span id="mobile-brand-word">Kathaquill</span></div>
-        <div class="tablet-brand"><span class="brand-mark small-mark" aria-hidden="true"><span></span><span></span><i></i></span><span id="tablet-brand-word">Kathaquill</span></div>
-        <form class="global-search" id="global-search-form" role="search"><label class="sr-only" for="global-search">Search books</label><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search books, authors, ISBN" autocomplete="off"><kbd>↵</kbd></form>
-        <div class="breadcrumb" id="breadcrumb">Home</div>
+        <div class="mobile-brand"><img class="brand-mark small-mark" src="./mark.svg" alt=""><span id="mobile-brand-word">Kathaquill</span></div>
+        <div class="tablet-brand"><img class="brand-mark small-mark" src="./mark.svg" alt=""><span id="tablet-brand-word">Kathaquill</span></div>
+        <form class="global-search" id="global-search-form" role="search"><label class="sr-only" for="global-search">Search books</label><input id="global-search" type="search" placeholder="Find a book, author or ISBN" autocomplete="off"></form>
+        <div class="breadcrumb sr-only" id="breadcrumb">Home</div>
         <div class="topbar-actions">
-          <span class="connection" id="connection-state"><i></i>Saved here</span>
+          <span class="connection sr-only" id="connection-state"><i></i>Saved here</span>
           <button class="button top-add" data-action="add-book">Add a book</button>
           <button class="settings-button" data-nav="profile">Settings</button>
         </div>

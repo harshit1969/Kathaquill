@@ -39,3 +39,9 @@ The web app uses its own deployment URL for the API. The packaged Android app ne
 ## Personal data
 
 Books, editions, progress, goals, personal ratings, reviews, notes, quotes, and custom shelves are stored locally on the current browser or Android app. There is no account or sync service in this version. The Goodreads importer reads a CSV export only, previews and flags matches before import, and never requests Goodreads credentials or imports community content. JSON and CSV export are available in Settings.
+
+## Interface redesign
+
+The reading lobby, Discover, library, custom shelves, journal, settings, and book dialogs share a single responsive stylesheet. Desktop uses a reading rail, tablets use a top navigation strip, and phones use four bottom destinations with Settings in the header. The progress editor accepts an exact page or percentage. Cover art loads from Open Library with typographic fallbacks when unavailable.
+
+The redesign was manually reviewed at 320px and 390px phone widths, an 800px tablet width, and desktop widths. The reading flow covered adding a book, saving a private rating and review, updating progress, creating a shelf, and opening the review.
