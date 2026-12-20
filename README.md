@@ -1,23 +1,28 @@
-# Folio
+# Kathaquill
 
-A local-first reading journal for your books, progress, notes, and reviews. No account or external database is configured: personal data stays in this browser's local storage. Use **Profile & settings → Export** for a portable copy.
+Kathaquill is a local first Reading Room for books, reader made collections, private notes, and explained connections between books.
 
-## Open the app
+## Run locally
 
-Open `index.html` directly, or serve this folder over HTTP for the smoothest catalog lookup experience:
+Use Node.js 18 or newer. Copy `.env.example` to `.env`, add your Groq key, and start the app:
 
 ```sh
-python3 -m http.server 8000
+cp .env.example .env
+# edit .env and set GROQ_API_KEY
+npm start
 ```
 
-Then visit `http://localhost:8000`.
+Then open `http://localhost:3000`. The key stays on the server. The default model is `openai/gpt-oss-120b`; set `GROQ_MODEL` in `.env` to use another Groq production model.
 
-## Catalog
+AI is opt in. A journal question sends the reader’s saved notes and quotes with that question. Connection suggestions send notes from the selected books. Review drafting sends only the traces selected in the journal. Responses cite source note IDs where applicable, and AI does not save anything automatically.
 
-Catalog search uses the replaceable `OpenLibraryCatalog` adapter in `app.js` and Open Library's public Search API. Requests are initiated by the reader and cached in this browser. Open Library describes its API as intended for human-centered, low-volume lookup, recommends caching, and asks applications expecting regular frequent use to identify themselves with a User-Agent and contact. A deployed, higher-volume app should put this adapter behind a small server route and register its use case with Open Library. No API key is required for this prototype.
+The `/api/ai` route needs a Node server. A static only host such as GitHub Pages cannot run it by itself; deploy the Node server or add a compatible serverless API route before enabling Groq in a hosted copy. The app shows the current server configuration in Profile & settings.
 
-Catalog source links and the Open Library attribution appear alongside lookup results. Book metadata and covers are external; your own ratings, shelves, notes, and reviews are stored separately in this browser.
+The local server binds to `127.0.0.1` by default. Set `HOST=0.0.0.0` in the host environment when running it behind a managed web service or reverse proxy.
 
-## Brand and storage
+## Books and privacy
 
-Change `DEFAULT_BRAND` in `app.js` to rename the product. Readers can also change the displayed name in settings. Data is device-local and does not sync between browsers or devices. There is no authentication or shared storage configured.
+- Catalog lookup uses Open Library’s Search API. Results and covers link back to the catalog provider; edition information depends on what it has available. See [Open Library API guidance](https://openlibrary.org/developers/api).
+- Books, collections, reading history, notes, reviews, and goals are stored in this browser. There is no account or cross device sync in this version.
+- Goodreads CSV import previews the reader’s own export before adding anything. It does not request Goodreads credentials or import community content.
+- Use Profile & settings to export a JSON backup or CSV.
