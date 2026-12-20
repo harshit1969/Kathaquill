@@ -1,28 +1,41 @@
 # Kathaquill
 
-Kathaquill is a local first Reading Room for books, reader made collections, private notes, and explained connections between books.
+Kathaquill is a private, local-first book tracker with a native Android companion and a first-class web app. Readers can search the Open Library catalog, keep custom shelves, update progress, save private ratings and reviews, write notes and quotes, and import or export their own reading data.
 
-## Run locally
+## Web app
 
-Use Node.js 18 or newer. Copy `.env.example` to `.env`, add your Groq key, and start the app:
+Use Node.js 18 or newer for the local server:
 
 ```sh
-cp .env.example .env
-# edit .env and set GROQ_API_KEY
 npm start
 ```
 
-Then open `http://localhost:3000`. The key stays on the server. The default model is `openai/gpt-oss-120b`; set `GROQ_MODEL` in `.env` to use another Groq production model.
+Open `http://localhost:3000`. Catalog lookup and cover images use Open Library. Search is a human-facing lookup, with provider attribution in results and book details. The catalog adapter is replaceable. Catalog search needs an internet connection; books and writing remain in browser storage when offline.
 
-AI is opt in. A journal question sends the reader’s saved notes and quotes with that question. Connection suggestions send notes from the selected books. Review drafting sends only the traces selected in the journal. Responses cite source note IDs where applicable, and AI does not save anything automatically.
+## Android app
 
-Groq runs through the server-side `/api/ai` route. On Vercel, add `GROQ_API_KEY` to the project environment for the deployments you use; `api/ai.js` and `api/status.js` are Vercel Functions and read the key on the server. For local development, set the same key in `.env`. A static-only host without serverless functions cannot run the Groq tools. The app shows the current deployment configuration in Profile & settings.
+The Android app is packaged with Capacitor as a native Android project. The main app UI is shared with the web product inside Android's native WebView; this is an installable APK, not a PWA. Android Studio, Java, and the Android SDK are required to build it.
 
-The local server binds to `127.0.0.1` by default. Set `HOST=0.0.0.0` in the host environment when running it behind a managed web service or reverse proxy.
+```sh
+npm run android:debug
+```
 
-## Books and privacy
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Open the native project with:
 
-- Catalog lookup uses Open Library’s Search API. Results and covers link back to the catalog provider; edition information depends on what it has available. See [Open Library API guidance](https://openlibrary.org/developers/api).
-- Books, collections, reading history, notes, reviews, and goals are stored in this browser. There is no account or cross device sync in this version.
-- Goodreads CSV import previews the reader’s own export before adding anything. It does not request Goodreads credentials or import community content.
-- Use Profile & settings to export a JSON backup or CSV.
+```sh
+npm run android:open
+```
+
+The Android WebView has its own private local storage. It does not sync with browser data or another device. Android back closes an open dialog, returns to Home from a tab, then exits the app.
+
+## Optional Groq journal tool
+
+The journal question tool is opt in. When the reader checks the consent box and submits a question, the saved notes and quotes are sent to Kathaquill's server and Groq. The API key stays server side; the generated answer is not saved automatically.
+
+On Vercel, set `GROQ_API_KEY` in the project environment and redeploy the server routes. For local AI testing, put `GROQ_API_KEY` in `.env` before `npm start`. A static-only host without the `/api/ai` and `/api/status` functions cannot run this tool.
+
+The web app uses its own deployment URL for the API. The packaged Android app needs the deployed Kathaquill HTTPS URL entered once in **Settings → Groq connection → Service URL for the Android app**. No Groq key is stored in the Android app.
+
+## Personal data
+
+Books, editions, progress, goals, personal ratings, reviews, notes, quotes, and custom shelves are stored locally on the current browser or Android app. There is no account or sync service in this version. The Goodreads importer reads a CSV export only, previews and flags matches before import, and never requests Goodreads credentials or imports community content. JSON and CSV export are available in Settings.

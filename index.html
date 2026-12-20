@@ -3,50 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3ecdf">
-  <meta name="description" content="A quiet, private home for the books you read and the thoughts you keep.">
+  <meta name="theme-color" content="#F7F6F2">
+  <meta name="description" content="Kathaquill is a private home for the books you read, the pages you keep, and the shelves you make.">
   <title>Kathaquill — your reading life, kept well</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./room.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
       <a class="brand" href="#home" data-nav="home" aria-label="Kathaquill home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><i></i></span>
         <span class="brand-word" id="brand-word">Kathaquill</span>
       </a>
       <nav class="primary-nav">
-        <button class="nav-item active" data-nav="room"><span class="nav-index">01</span><span>Reading room</span></button>
-        <button class="nav-item" data-nav="library"><span class="nav-index">02</span><span>My library</span><span class="nav-count" id="nav-count">0</span></button>
-        <button class="nav-item" data-nav="discover"><span class="nav-index">03</span><span>Discover</span></button>
-        <button class="nav-item" data-nav="journal"><span class="nav-index">04</span><span>Journal</span></button>
+        <button class="nav-item active" data-nav="home"><span>Home</span></button>
+        <button class="nav-item" data-nav="discover"><span>Discover</span></button>
+        <button class="nav-item" data-nav="library"><span>Library</span><span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-item" data-nav="journal"><span>Journal</span></button>
       </nav>
-      <div class="sidebar-spacer"></div>
-      <div class="sidebar-note"><span class="sidebar-note-label">A NOTE TO THE READER</span><p>Make room for the books that make you feel more like yourself.</p></div>
-      <button class="nav-item settings-link" data-nav="profile"><span class="nav-index">05</span><span>Your settings</span></button>
-      <div class="sidebar-foot">Private on this device</div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="sidebar-note-label">YOUR READING, KEPT</span><p>A little space for books and the things they leave with you.</p></div>
+        <button class="nav-item settings-link" data-nav="profile"><span>Settings</span></button>
+        <div class="sidebar-foot"><span class="privacy-dot"></span>Private on this device</div>
+      </div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <div class="mobile-brand"><span id="mobile-brand-word">Kathaquill</span></div>
-        <div class="breadcrumb" id="breadcrumb">A place for your pages</div>
+        <div class="mobile-brand"><span class="brand-mark small-mark" aria-hidden="true"><span></span><span></span><i></i></span><span id="mobile-brand-word">Kathaquill</span></div>
+        <div class="tablet-brand"><span class="brand-mark small-mark" aria-hidden="true"><span></span><span></span><i></i></span><span id="tablet-brand-word">Kathaquill</span></div>
+        <form class="global-search" id="global-search-form" role="search"><label class="sr-only" for="global-search">Search books</label><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Search books, authors, ISBN" autocomplete="off"><kbd>↵</kbd></form>
+        <div class="breadcrumb" id="breadcrumb">Home</div>
         <div class="topbar-actions">
-          <span class="connection" id="connection-state"><i></i> Saved on this device</span>
-          <button class="avatar-button" data-nav="profile" aria-label="Profile and settings">R</button>
+          <span class="connection" id="connection-state"><i></i>Saved here</span>
+          <button class="button top-add" data-action="add-book">Add a book</button>
+          <button class="settings-button" data-nav="profile">Settings</button>
         </div>
       </header>
+      <nav class="tablet-nav" aria-label="Main navigation">
+        <button data-nav="home">Home</button><button data-nav="discover">Discover</button><button data-nav="library">Library</button><button data-nav="journal">Journal</button>
+      </nav>
       <section class="screen" id="screen" aria-live="polite"></section>
-      <footer class="mobile-footer">Your reading life, in your own words.</footer>
     </main>
   </div>
   <nav class="mobile-nav" aria-label="Main navigation">
-    <button class="mobile-nav-item active" data-nav="room"><span>Home</span></button>
-    <button class="mobile-nav-item" data-nav="library"><span>Library</span></button>
+    <button class="mobile-nav-item active" data-nav="home"><span>Home</span></button>
     <button class="mobile-nav-item" data-nav="discover"><span>Discover</span></button>
+    <button class="mobile-nav-item" data-nav="library"><span>Library</span></button>
     <button class="mobile-nav-item" data-nav="journal"><span>Journal</span></button>
-    <button class="mobile-nav-item" data-nav="profile"><span>Settings</span></button>
   </nav>
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
   <div class="modal-layer" id="modal-layer" aria-hidden="true"></div>

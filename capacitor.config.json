@@ -1,0 +1,9 @@
+{
+  "appId": "com.kathaquill.reader",
+  "appName": "Kathaquill",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#F7F6F2"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Kathaquill</string>
+    <string name="title_activity_main">Kathaquill</string>
+    <string name="package_name">com.kathaquill.reader</string>
+    <string name="custom_url_scheme">com.kathaquill.reader</string>
+</resources>
