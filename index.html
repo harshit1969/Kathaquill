@@ -14,24 +14,23 @@
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
       <a class="brand" href="#home" data-nav="home" aria-label="Kathaquill home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 5.5h11l5 5v16H8z"/><path d="M19 5.5v5h5M11 15c2-3 4 3 7 0s4 3 6 0M11 20c2-3 4 3 7 0s4 3 6 0"/></svg></span>
         <span class="brand-word" id="brand-word">Kathaquill</span>
       </a>
       <nav class="primary-nav">
-        <button class="nav-item active" data-nav="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-        <button class="nav-item" data-nav="library"><span class="nav-icon">▤</span><span>My library</span><span class="nav-count" id="nav-count">0</span></button>
-        <button class="nav-item" data-nav="discover"><span class="nav-icon">⌕</span><span>Discover</span></button>
-        <button class="nav-item" data-nav="journal"><span class="nav-icon">✳</span><span>Journal</span></button>
+        <button class="nav-item active" data-nav="room"><span class="nav-index">01</span><span>Reading room</span></button>
+        <button class="nav-item" data-nav="library"><span class="nav-index">02</span><span>My library</span><span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-item" data-nav="discover"><span class="nav-index">03</span><span>Discover</span></button>
+        <button class="nav-item" data-nav="journal"><span class="nav-index">04</span><span>Journal</span></button>
       </nav>
       <div class="sidebar-spacer"></div>
-      <div class="sidebar-note"><span class="note-spark">✳</span><p>A little space<br>for your reading life.</p></div>
-      <button class="nav-item settings-link" data-nav="profile"><span class="nav-icon">◎</span><span>Profile & settings</span></button>
-      <div class="sidebar-foot"><span class="privacy-dot"></span> Private on this device</div>
+      <div class="sidebar-note"><span class="sidebar-note-label">A NOTE TO THE READER</span><p>Make room for the books that make you feel more like yourself.</p></div>
+      <button class="nav-item settings-link" data-nav="profile"><span class="nav-index">05</span><span>Your settings</span></button>
+      <div class="sidebar-foot">Private on this device</div>
     </aside>
 
     <main class="main-area">
       <header class="topbar">
-        <div class="mobile-brand"><span class="brand-mark small"><svg viewBox="0 0 32 32"><path d="M8 5.5h11l5 5v16H8z"/><path d="M19 5.5v5h5M11 15c2-3 4 3 7 0s4 3 6 0M11 20c2-3 4 3 7 0s4 3 6 0"/></svg></span><span id="mobile-brand-word">Kathaquill</span></div>
+        <div class="mobile-brand"><span id="mobile-brand-word">Kathaquill</span></div>
         <div class="breadcrumb" id="breadcrumb">A place for your pages</div>
         <div class="topbar-actions">
           <span class="connection" id="connection-state"><i></i> Saved on this device</span>
@@ -43,11 +42,11 @@
     </main>
   </div>
   <nav class="mobile-nav" aria-label="Main navigation">
-    <button class="mobile-nav-item active" data-nav="home"><span>⌂</span><small>Home</small></button>
-    <button class="mobile-nav-item" data-nav="library"><span>▤</span><small>Library</small></button>
-    <button class="mobile-nav-item" data-nav="discover"><span>⌕</span><small>Discover</small></button>
-    <button class="mobile-nav-item" data-nav="journal"><span>✳</span><small>Journal</small></button>
-    <button class="mobile-nav-item" data-nav="profile"><span>◎</span><small>Profile</small></button>
+    <button class="mobile-nav-item active" data-nav="room"><span>Home</span></button>
+    <button class="mobile-nav-item" data-nav="library"><span>Library</span></button>
+    <button class="mobile-nav-item" data-nav="discover"><span>Discover</span></button>
+    <button class="mobile-nav-item" data-nav="journal"><span>Journal</span></button>
+    <button class="mobile-nav-item" data-nav="profile"><span>Settings</span></button>
   </nav>
   <div class="toast-region" id="toast-region" aria-live="polite"></div>
   <div class="modal-layer" id="modal-layer" aria-hidden="true"></div>

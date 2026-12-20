@@ -16,7 +16,7 @@ Then open `http://localhost:3000`. The key stays on the server. The default mode
 
 AI is opt in. A journal question sends the reader’s saved notes and quotes with that question. Connection suggestions send notes from the selected books. Review drafting sends only the traces selected in the journal. Responses cite source note IDs where applicable, and AI does not save anything automatically.
 
-The `/api/ai` route needs a Node server. A static only host such as GitHub Pages cannot run it by itself; deploy the Node server or add a compatible serverless API route before enabling Groq in a hosted copy. The app shows the current server configuration in Profile & settings.
+Groq runs through the server-side `/api/ai` route. On Vercel, add `GROQ_API_KEY` to the project environment for the deployments you use; `api/ai.js` and `api/status.js` are Vercel Functions and read the key on the server. For local development, set the same key in `.env`. A static-only host without serverless functions cannot run the Groq tools. The app shows the current deployment configuration in Profile & settings.
 
 The local server binds to `127.0.0.1` by default. Set `HOST=0.0.0.0` in the host environment when running it behind a managed web service or reverse proxy.
 
