@@ -45,3 +45,13 @@ Books, editions, progress, goals, personal ratings, reviews, notes, quotes, and 
 The reading lobby, Discover, library, custom shelves, journal, settings, and book dialogs share a single responsive stylesheet. Desktop uses a reading rail, tablets use a top navigation strip, and phones use four bottom destinations with Settings in the header. The progress editor accepts an exact page or percentage. Cover art loads from Open Library with typographic fallbacks when unavailable.
 
 The redesign was manually reviewed at 320px and 390px phone widths, an 800px tablet width, and desktop widths. The reading flow covered adding a book, saving a private rating and review, updating progress, creating a shelf, and opening the review.
+
+## Margins — permanent Kindle annotation archive
+
+**Journal → Margins** opens your private, independently hosted annotation archive.
+A lightweight worker on your own Ubuntu server checks the Kindle Notebook about every
+15 minutes, imports newly visible passages and notes, and never deletes annotations
+simply because a loan expires or disappears from the Notebook.
+
+See [Margins server setup](margins/README.md). This is an opt-in service, not a
+public Vercel API, and requires a one-time Amazon sign-in and private server setup.

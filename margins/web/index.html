@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2ec">
+<title>Margins — Kathaquill</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="identity"><span class="stamp">K.</span><span>Kathaquill <span class="muted">/</span> Margins</span></div><a class="button secondary" href="/api/export">Export archive</a></header>
+<main>
+<section class="intro">
+<div><p class="eyebrow">Your reading, remembered.</p><h1>The margins.</h1><p class="lead">Passages and personal notes, kept together beyond the life of a loan.</p></div>
+<div class="sync" role="status"><span id="stateDot" class="dot"></span><div><strong id="state">Loading archive…</strong><small id="detail"></small><small id="lastSync"></small></div></div>
+</section>
+<section class="stats" aria-label="Archive statistics"><div><span id="books">—</span><small>Books</small></div><div><span id="quotes">—</span><small>Highlights</small></div><div><span id="notes">—</span><small>Notes</small></div></section>
+<div class="workspace">
+<aside><div class="aside-title">Books <span id="bookCount"></span></div><div id="shelf" class="shelf"></div></aside>
+<section class="content">
+<div class="tools"><label class="search"><span class="sr">Search highlights and notes</span><input id="query" type="search" placeholder="Search your archive"></label><select id="filter" aria-label="Annotation type"><option value="all">All entries</option><option value="highlight">Highlights</option><option value="note">With notes</option></select></div>
+<div class="section-head"><h2 id="heading">All passages</h2><span id="resultCount" class="muted"></span></div>
+<div id="entries" class="entries" aria-live="polite"></div>
+</section>
+</div>
+</main>
+<footer>Private archive · Stored on your own server</footer>
+</body>
+</html>
